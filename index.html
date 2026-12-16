@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Stappenmotor | Home</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.button-secondary {
+    background: transparent;
+    color: #806b3c;
+    border: 2px solid #ad9252;
+}
+
+.button-secondary:hover {
+    background: #ad9252;
+    color: white;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f2eb;
+    color: #24221e;
+    font-family: 'DM Sans', sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.nav-link {
+    color: #24221e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: fadeIn 1s ease;
+}
+
+.eyebrow {
+    color: #a38a50;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 8vw, 85px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #777166;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.button {
+    display: inline-block;
+    background: #ad9252;
+    color: white;
+    padding: 17px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #806b3c;
+    transform: translateY(-4px);
+}
+
+.intro {
+    background: #fffdf8;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.intro-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    color: #777166;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #918a7c;
+    font-size: 13px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 20px;
+    }
+    .logo {
+        font-size: 20px;
+    }
+    .hero {
+        min-height: 75vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">De Stappenmotor</div>
+    <a class="nav-link" href="tijdlijn.html">Geschiedenis →</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="eyebrow">Techniek • Geschiedenis • Innovatie</div>
+
+        <h1>De wereld van de stappenmotor</h1>
+
+        <p>
+            Ontdek de ontwikkeling van de stappenmotor.
+            Neem een reis door de tijd en ontdek hoe de stappenmotor is ontstaan en hoe deze technologie zich heeft ontwikkeld tot wat het vandaag de dag is.
+        </p>
+
+        
+<div class="hero-buttons">
+
+    <a href="tijdlijn.html" class="button">
+        Ontdek de tijdlijn →
+    </a>
+
+    <a href="werking.html" class="button button-secondary">
+        Hoe werkt een stappenmotor? →
+    </a>
+
+</div>
+
+
+    </div>
+</section>
+
+<section class="intro">
+    <div class="intro-content">
+        <h2>Een bijzondere uitvinding</h2>
+
+        <p>
+            Een stappenmotor is een elektromotor die
+            beweging in kleine, nauwkeurige stappen kan uitvoeren.
+            Hierdoor wordt deze technologie in allerlei machines, zoals 3D-printers, robots en CNC-machines, maar ook in alledaagse
+            apparaten en technische toepassingen gebruikt.
+            Maar hoe werkt zo een stappenmotor eigenlijk?     
+        </p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Stappenmotor | Youssra & Amy
+</footer>
+
+</body>
+</html>

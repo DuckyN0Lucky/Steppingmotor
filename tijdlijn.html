@@ -1,0 +1,372 @@
+
+
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stappenmotor Tijdlijn</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f2eb;
+    color: #24221e;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px clamp(20px, 5vw, 60px);
+}
+
+.page-nav a {
+    color: #806b3c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.timeline-section {
+    padding: 100px 20px;
+    overflow: hidden;
+}
+
+.timeline-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.timeline-header {
+    text-align: center;
+    margin-bottom: 90px;
+}
+
+.timeline-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    margin-bottom: 15px;
+}
+
+.timeline-header p {
+    color: #817966;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.timeline {
+    position: relative;
+}
+
+/* Verticale gouden lijn */
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: #b49a5a;
+    transform: translateX(-50%);
+}
+
+/* Tijdlijn item */
+.timeline-item {
+    width: 50%;
+    position: relative;
+    padding: 0 55px 85px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+/* Bolletje */
+.timeline-item::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    width: 17px;
+    height: 17px;
+    background: #b49a5a;
+    border: 4px solid #f5f2eb;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.timeline-item:nth-child(odd)::after {
+    right: -9px;
+}
+
+.timeline-item:nth-child(even)::after {
+    left: -9px;
+}
+
+/* Kaart */
+.timeline-card {
+    background: #fffdf8;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(50, 40, 20, .06);
+    border: 1px solid #e8e1d3;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 40px rgba(50, 40, 20, .12);
+}
+
+.timeline-year {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: #ad9252;
+    margin-bottom: 12px;
+}
+
+.timeline-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 14px;
+    line-height: 1.3;
+}
+
+.timeline-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #68645b;
+}
+
+/* Kleine label */
+.timeline-label {
+    display: inline-block;
+    background: #eee7d8;
+    color: #806b3c;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* Mobiele versie */
+@media (max-width: 700px) {
+
+    .timeline-section {
+        padding: 65px 16px;
+    }
+
+    .timeline-header {
+        margin-bottom: 55px;
+    }
+
+    .timeline::before {
+        left: 12px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding: 0 0 45px 42px;
+        text-align: left;
+    }
+
+    .timeline-item:nth-child(odd)::after,
+    .timeline-item:nth-child(even)::after {
+        left: 4px;
+        right: auto;
+    }
+
+    .timeline-card {
+        padding: 23px;
+    }
+
+    .timeline-year {
+        font-size: 30px;
+    }
+
+    .timeline-card h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="timeline-section">
+
+<div class="timeline-container">
+
+    <div class="timeline-header">
+        <p>Geschiedenis & innovatie</p>
+        <h1>Stappenmotor Tijdlijn</h1>
+    </div>
+
+    <div class="timeline">
+
+        <!-- 1821 -->
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <span class="timeline-label">Eerste elektromotor</span>
+                <div class="timeline-year">1821</div>
+                <h2>De eerste elektromotor</h2>
+                <p>
+                    De eerste elektromotor werd gemaakt door Michael Faraday
+                    in 1821. Hij noemde het de elektromagnetische rotor.
+                    Door elektrische stroom door een draad te laten lopen,
+                    ontstond een magnetisch veld waardoor de rotor begon te draaien.
+                </p>
+            </div>
+        </div>
+
+        <!-- 1918 -->
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <span class="timeline-label">Eerste patent PM</span>
+                <div class="timeline-year">1918</div>
+                <h2>Patent op de permanente magneetstappenmotor</h2>
+                <p>
+                    Frank W. Wood, een Amerikaanse uitvinder, vroeg op
+                    13 november 1918 het eerste patent aan voor een stappenmotor.
+                    Het patent werd officieel op 7 maart 1922 toegekend.
+                    Het ging om een permanente-magneetstappenmotor.
+                </p>
+            </div>
+        </div>
+
+        <!-- 1919 -->
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <span class="timeline-label">Eerste patent VR</span>
+                <div class="timeline-year">1919</div>
+                <h2>De reluctantiestappenmotor</h2>
+                <p>
+                    In 1919 kreeg C.L. Walker een Brits patent voor de
+                    ontwikkeling van een reluctantiestappenmotor met tanden
+                    op zowel de stator als de rotor.
+                </p>
+            </div>
+        </div>
+
+        <!-- 1920 -->
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <span class="timeline-label">Patentontwikkeling</span>
+                <div class="timeline-year">1920</div>
+                <h2>Patent op de sandwichstructuur</h2>
+                <p>
+                    In 1920 kregen C.B. Chicken en J.J. Train een Amerikaans
+                    patent voor een sandwichstructuur. Met deze constructie
+                    kon meer vermogen worden geleverd bij dezelfde afmetingen
+                    van de motor.
+                </p>
+            </div>
+        </div>
+
+        <!-- 1952 -->
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <span class="timeline-label">Nieuwe technologie</span>
+                <div class="timeline-year">1952</div>
+                <h2>De hybride stappenmotor</h2>
+                <p>
+                    De ontwikkeling van de hybride stappenmotor begon in 1952.
+                    Drie bedrijven hebben hieraan bijgedragen:
+                    General Electric, Superior Electric en Sigma Instruments.
+                    General Electric ontwikkelde onder andere een motor die
+                    op wisselstroom werkte voor transformatoren en regelbare
+                    weerstanden van Superior Electric.
+                </p>
+            </div>
+        </div>
+
+        <!-- 1961 -->
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <span class="timeline-label">Verbeterde hybride</span>
+                <div class="timeline-year">1961</div>
+                <h2>Een verbeterde hybride stappenmotor</h2>
+                <p>
+                    In 1961 ontwikkelden Snowden en Madsen van Superior Electric
+                    een verbeterde versie van de hybride motor.
+                    Deze werd later bekend als de hybride stappenmotor.
+                </p>
+            </div>
+        </div>
+
+        <!-- 1982 -->
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <span class="timeline-label">Magnetische innovatie</span>
+                <div class="timeline-year">1982</div>
+                <h2>De ontwikkeling van neodymiummagneten</h2>
+                <p>
+                    Ook de ontwikkeling van magneten speelde een belangrijke
+                    rol in de ontwikkeling van de stappenmotor.
+                    In de jaren zeventig werden krachtige kobaltmagneten
+                    ontwikkeld. Omdat deze erg duur waren, werd in 1982
+                    de goedkopere neodymiummagneet ontwikkeld.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<script>
+// Animatie wanneer tijdlijnonderdelen in beeld komen
+const timelineItems = document.querySelectorAll('.timeline-item');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+timelineItems.forEach(item => {
+    observer.observe(item);
+});
+</script>
+
+</body>
+<footer>
+    © 2026 Stappenmotor | Youssra & Amy
+</footer>
+</html>

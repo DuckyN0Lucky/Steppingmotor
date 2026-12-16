@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoe werkt een stappenmotor?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f2eb;
+    color: #24221e;
+    font-family: 'DM Sans', sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+nav a {
+    text-decoration: none;
+    color: #806b3c;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 20px 100px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.eyebrow {
+    color: #a38a50;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 65px);
+    margin-bottom: 20px;
+}
+
+.header p {
+    color: #777166;
+    line-height: 1.8;
+    font-size: 17px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: #fffdf8;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e8e1d3;
+    box-shadow: 0 8px 25px rgba(50,40,20,.04);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(50,40,20,.09);
+}
+
+.number {
+    color: #ad9252;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: #68645b;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.conclusion {
+    margin-top: 30px;
+    padding: 40px;
+    background: #eae2d2;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.conclusion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.conclusion p {
+    color: #68645b;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #918a7c;
+    font-size: 13px;
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 20px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .wide {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .conclusion {
+        padding: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">De Stappenmotor</div>
+    <a href="index.html">← Terug naar home</a>
+</nav>
+
+<main class="container">
+
+    <header class="header">
+        <div class="eyebrow">Techniek uitgelegd</div>
+        <h1>Hoe werkt een stappenmotor?</h1>
+        <p>
+            Een stappenmotor zet elektrische impulsen om in
+            nauwkeurige draaiende bewegingen. Maar hoe gebeurt dit
+            precies? Hieronder wordt stap voor stap uitgelegd hoe
+            de motor werkt.
+        </p>
+    </header>
+
+    <section class="content">
+
+        <article class="card">
+            <div class="number">01</div>
+            <h2>De onderdelen</h2>
+            <p>
+                Een stappenmotor bestaat uit verschillende onderdelen.
+                De belangrijkste zijn de stator, rotor en spoelen.
+                Daarnaast heeft de motor een centrale as, lagers,
+                behuizing en aansluitdraden. De stator is het stilstaande
+                deel en de rotor is het draaiende deel van de motor.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="number">02</div>
+            <h2>Het magnetisch veld</h2>
+            <p>
+                Wanneer er elektrische stroom door de spoelen loopt,
+                wekken deze een magnetisch veld op. Dit magnetisch
+                veld trekt de rotor aan of stoot deze af.
+                Hierdoor ontstaat de beweging van de motor.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="number">03</div>
+            <h2>De rotor gaat draaien</h2>
+            <p>
+                Door de spoelen in een bepaalde volgorde aan te sturen,
+                verandert het magnetisch veld. De rotor reageert hierop
+                en draait telkens een vaste hoek. Zo ontstaat de
+                stapsgewijze beweging van de stappenmotor.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="number">04</div>
+            <h2>De aansturing</h2>
+            <p>
+                Een microcontroller, bijvoorbeeld een Arduino,
+                stuurt pulsen naar een stappenmotordriver.
+                De driver regelt de stroom die naar de spoelen
+                van de motor gaat. De motor krijgt stroom via
+                een aparte voeding.
+            </p>
+        </article>
+
+        <article class="card wide">
+            <div class="number">05</div>
+            <h2>Snelheid en draairichting</h2>
+            <p>
+                De snelheid van de stappenmotor wordt bepaald door
+                hoe snel de elektrische pulsen worden gegeven.
+                Hoe sneller de pulsen elkaar opvolgen, hoe sneller
+                de motor draait. De draairichting wordt bepaald door
+                de volgorde waarin de spoelen worden aangestuurd.
+                Iedere stap komt overeen met een vaste hoekverplaatsing.
+            </p>
+        </article>
+
+    </section>
+
+    <section class="conclusion">
+        <h2>Samengevat</h2>
+        <p>
+            Een stappenmotor werkt doordat elektrische stroom door
+            spoelen loopt en hierdoor magnetische velden ontstaan.
+            Deze magnetische velden zorgen ervoor dat de rotor
+            stap voor stap draait. Door de elektrische pulsen en
+            de volgorde van aansturing te veranderen, kan de
+            snelheid en draairichting worden bepaald.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Stappenmotor | Youssra & Amy
+</footer>
+
+</body>
+</html>
